@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>韓吉 Hanjie - 暖心韓式料理</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #D4A373; /* 暖木色 */
+            --secondary-color: #FAEDCD; /* 奶油白 */
+            --accent-color: #BC6C25; /* 焦糖棕 */
+            --dark-color: #283618; /* 深植物色/深墨 */
+            --text-color: #4A4A4A;
+            --footer-text: #E5E5E5;
+            --bg-light: #FEFAE0;
+            --transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Noto Serif TC', serif;
+            color: var(--dark-color);
+        }
+
+        /* 導覽列 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(254, 250, 224, 0.95);
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--dark-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* 主視覺 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&q=80&w=2000') center/cover;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1.2s forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .btn-order {
+            padding: 15px 40px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .btn-order:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 通用區塊樣式 */
+        section {
+            padding: 100px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .section-title h2::after {
+            content: '';
+            width: 50%;
+            height: 2px;
+            background: var(--primary-color);
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+        }
+
+        /* 關於我們區塊 - 垂直佈局 */
+        .about-brand {
+            background: white;
+            text-align: center;
+        }
+
+        .about-content-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            margin-bottom: 50px;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--accent-color);
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-height: 600px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            background-color: #f5f5f5;
+        }
+
+        /* 特色介紹 */
+        .features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            background: var(--bg-light);
+        }
+
+        .feature-img img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 0px var(--secondary-color);
+        }
+
+        /* 菜單展示 */
+        .menu-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .menu-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            aspect-ratio: 1 / 1;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+            opacity: 0;
+        }
+
+        .menu-item img.loaded {
+            opacity: 1;
+        }
+
+        .menu-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 2;
+        }
+
+        .menu-item:hover .menu-overlay {
+            opacity: 1;
+        }
+
+        /* 評論區 */
+        .reviews {
+            background-color: white;
+        }
+
+        .review-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--bg-light);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            margin-right: 15px;
+        }
+
+        /* 地圖區 */
+        .map-section {
+            padding: 0;
+            height: 500px;
+            width: 100%;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* 頁尾 */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--footer-text);
+            padding: 80px 10% 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-info h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-info p, .footer-info a {
+            color: var(--footer-text);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 12px;
+            transition: var(--transition);
+        }
+
+        .footer-info a:hover {
+            color: var(--primary-color);
+            padding-left: 5px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        /* 加載指示器 */
+        .loading-spinner {
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top-color: var(--accent-color);
+            animation: spin 1s linear infinite;
+            position: absolute;
+            z-index: 1;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .features { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+            section { padding: 60px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 -->
+    <nav id="navbar">
+        <div class="logo">韓吉 HANJIE</div>
+        <ul class="nav-links">
+            <li><a href="#about">關於我們</a></li>
+            <li><a href="#menu">熱門推薦</a></li>
+            <li><a href="#reviews">食客好評</a></li>
+            <li><a href="#contact">聯絡我們</a></li>
+        </ul>
+        <a href="https://customer.posky.net/store/4d6d379e-5633-4f55-9dc0-cd7fa2953546/menu" target="_blank" class="btn-order" style="padding: 10px 25px;">線上點餐</a>
+    </nav>
+
+    <!-- 主視覺區 -->
+    <header class="hero">
+        <div class="hero-content">
+            <p>傳統靈魂 · 現代呈現</p>
+            <h1>韓吉 韓式料理</h1>
+            <p>一份溫暖，一口韓吉</p>
+            <a href="#menu" class="btn-order">探索美味</a>
+        </div>
+    </header>
+
+    <!-- 關於我們區塊 -->
+    <section class="about-brand" id="about">
+        <div class="section-title reveal">
+            <h2>關於我們</h2>
+            <p>源自對家鄉味的思念，轉化為餐桌上的溫暖</p>
+        </div>
+        <div class="about-content-wrapper">
+            <div class="about-text reveal">
+                <h3>我們的故事</h3>
+                <p>坐落於霧峰，韓吉創立的初衷很簡單：讓每一位顧客都能在舒適的環境中，品嚐到像家一樣溫暖的韓式料理。我們相信，食物是跨越文化的共通語言。</p>
+                <p>不論是火熱翻滾的嫩豆腐鍋，還是焦香酥脆的海鮮大煎餅，我們都堅持使用新鮮食材，遵循傳統比例，只為呈現最純粹的滋味。我們在料理中注入在地的細膩情懷，讓每一口都能感受到滿滿的誠意。</p>
+                <p>在這裡，我們不只提供餐點，更分享一份生活的溫度。</p>
+            </div>
+            <div class="about-image reveal">
+                <!-- 使用 URL 編碼後的路徑，解決空格導致檔案無法讀取的錯誤 -->
+                <img src="%E8%9E%A2%E5%B9%95%E擷%E5%8F%96%E7%95%AB%E9%9D%A2%202026-04-30%20175916.jpg" alt="韓吉店面實景">
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色介紹 -->
+    <section class="features">
+        <div class="feature-img reveal">
+            <img src="https://images.unsplash.com/photo-1552611052-33e04de081de?auto=format&fit=crop&q=80&w=800" alt="餐廳環境">
+        </div>
+        <div class="feature-text reveal">
+            <div class="section-title" style="text-align: left;">
+                <h2>I 人友好的數位體驗</h2>
+            </div>
+            <p>我們理解並尊重每一位顧客的空間感。韓吉特別打造了「數位友善」點餐系統，讓您可以安靜地享受挑選美食的過程。</p>
+            <p>無需趕忙，不用大聲呼喚，只需掃描 QR Code，美味即刻在指尖展開。這是我們為您準備的一份貼心與自在。</p>
+            <br>
+            <a href="https://customer.posky.net/store/4d6d379e-5633-4f55-9dc0-cd7fa2953546/menu" target="_blank" style="color: var(--accent-color); font-weight: bold; text-decoration: none;">查看線上菜單 <i class="fas fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- 菜單展示 -->
+    <section id="menu" style="background-color: white;">
+        <div class="section-title reveal">
+            <h2>熱門推薦菜單</h2>
+            <p>嚴選食材，為您呈現最受歡迎的韓國滋味</p>
+        </div>
+        <div class="menu-gallery">
+            <div class="menu-item reveal" data-prompt="A steaming hot Korean soft tofu stew (Soon-du-bu Jjigae) in a traditional black earthen pot, with vibrant red spicy broth, silky tofu, and a raw egg on top, rustic wooden table background, high-end food photography." data-fallback="https://images.unsplash.com/photo-1583000292278-5951df34874e?auto=format&fit=crop&q=80&w=600">
+                <div class="loading-spinner"></div>
+                <img src="" alt="韓式嫩豆腐鍋">
+                <div class="menu-overlay"><h4>經典豆腐鍋</h4><p>濃郁湯頭與軟嫩豆腐</p></div>
+            </div>
+            <div class="menu-item reveal" data-prompt="Creamy Garlic Butter Tteokbokki (Korean rice cakes) topped with melted cheese and a fried egg, golden sauce, modern ceramic plate, soft warm lighting, appetizing food photography." data-fallback="https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&q=80&w=600">
+                <div class="loading-spinner"></div>
+                <img src="" alt="蒜頭奶油辣炒年糕">
+                <div class="menu-overlay"><h4>蒜頭奶油辣炒年糕</h4><p>創意與傳統的完美結合</p></div>
+            </div>
+            <div class="menu-item reveal" data-prompt="Baked sweet potato split open with melted mozzarella cheese pulling apart, dessert style, drizzled with a bit of honey, cozy cafe atmosphere, high resolution." data-fallback="https://images.unsplash.com/photo-1596261122874-fe72f5bb17ba?auto=format&fit=crop&q=80&w=600">
+                <div class="loading-spinner"></div>
+                <img src="" alt="冰心起司地瓜">
+                <div class="menu-overlay"><h4>冰心起司地瓜</h4><p>必點的人氣小點</p></div>
+            </div>
+            <div class="menu-item reveal" data-prompt="A large crispy Korean seafood pancake (Haemul Pajeon) loaded with green onions, shrimp and squid, cut into pieces, served on a stone plate with dipping sauce, warm tones." data-fallback="https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&q=80&w=600">
+                <div class="loading-spinner"></div>
+                <img src="" alt="韓式海鮮大煎餅">
+                <div class="menu-overlay"><h4>海鮮大煎餅</h4><p>豐富配菜與焦香口感</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 評論區 -->
+    <section class="reviews" id="reviews">
+        <div class="section-title reveal">
+            <p style="color: var(--primary-color); font-weight: bold;">4.8 高分好評</p>
+            <h2>食客真心話</h2>
+        </div>
+        <div class="review-container">
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="user-avatar" style="background: #E9D5C3;"></div>
+                    <div>
+                        <strong>饕客 A</strong>
+                        <div style="color: #FFD700;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p>「點了<strong>豆腐鍋、泡菜鍋跟冰心起司地瓜</strong>，鍋量份量很夠，而且<strong>白飯可延續</strong>！」</p>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="user-avatar" style="background: #D4A373;"></div>
+                    <div>
+                        <strong>饕客 B</strong>
+                        <div style="color: #FFD700;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p>「<strong>蛤蜊超多！蒜頭奶油辣炒年糕加起司</strong>也很好吃，口感層次非常豐富，推薦大家來嘗試。」</p>
+            </div>
+            <div class="review-card reveal">
+                <div class="review-header">
+                    <div class="user-avatar" style="background: #A67C52;"></div>
+                    <div>
+                        <strong>饕客 C</strong>
+                        <div style="color: #FFD700;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    </div>
+                </div>
+                <p>「店內環境非常舒服，<strong>手機點餐</strong>對不想被打擾的人來說太方便了。大煎餅料多實在，超飽！」</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 地圖區 -->
+    <section class="map-section" id="contact">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3643.0805561114223!2d120.69269477604533!3d24.06170657833077!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x34693b469e38f17f%3A0xc47e38f830302b1f!2z6Z-T5ZCJ!5e0!3m2!1szh-TW!2stw!4v1714467000000!5m2!1szh-TW!2stw" allowfullscreen="" loading="lazy"></iframe>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-info">
+                <h4>韓吉 HANJIE</h4>
+                <p>用心製作每一份韓式料理，給您家一般的溫暖。</p>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/profile.php?id=100067755514436" target="_blank"><i class="fab fa-facebook"></i></a>
+                    <a href="https://www.instagram.com/hanji_in_wufeng/" target="_blank"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-info">
+                <h4>聯絡資訊</h4>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px; color: var(--primary-color);"></i> 台中市霧峰區中正路 1158 號</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px; color: var(--primary-color);"></i> 0985-455-280</p>
+                <p><i class="fas fa-clock" style="margin-right: 10px; color: var(--primary-color);"></i> 11:00 - 20:00 (週一公休)</p>
+            </div>
+            <div class="footer-info">
+                <h4>快速連結</h4>
+                <a href="#about">關於我們</a>
+                <a href="#menu">推薦菜單</a>
+                <a href="https://customer.posky.net/store/4d6d379e-5633-4f55-9dc0-cd7fa2953546/menu" target="_blank">線上點餐</a>
+            </div>
+        </div>
+        <div class="copyright">&copy; 2024 韓吉 HANJIE. All rights reserved.</div>
+    </footer>
+
+    <script>
+        const apiKey = ""; 
+
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                } catch (error) {
+                    if (i === maxRetries - 1) throw error;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        async function handleImageGeneration(item) {
+            const prompt = item.getAttribute('data-prompt');
+            const fallback = item.getAttribute('data-fallback');
+            const img = item.querySelector('img');
+            const spinner = item.querySelector('.loading-spinner');
+            
+            try {
+                const data = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: [{ prompt: prompt }],
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+                if (data.predictions && data.predictions[0]?.bytesBase64Encoded) {
+                    img.src = `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+                } else { throw new Error(); }
+            } catch (e) {
+                img.src = fallback;
+            } finally {
+                img.onload = () => { img.classList.add('loaded'); spinner.style.display = 'none'; };
+                img.onerror = () => { img.src = fallback; img.classList.add('loaded'); spinner.style.display = 'none'; };
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            window.scrollY > 50 ? nav.classList.add('scrolled') : nav.classList.remove('scrolled');
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(r => {
+                if (r.getBoundingClientRect().top < window.innerHeight - 100) r.classList.add("active");
+            });
+        }
+
+        window.onload = () => {
+            reveal();
+            document.querySelectorAll('.menu-item').forEach(item => handleImageGeneration(item));
+        };
+        window.addEventListener("scroll", reveal);
+    </script>
+</body>
+</html>
